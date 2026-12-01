@@ -1,0 +1,63 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+wheels/
+*.egg-info/
+*.egg
+.eggs/
+pip-wheel-metadata/
+
+# --- Entornos virtuales (uv) ---
+.venv/
+venv/
+env/
+
+# --- Tests / linters / type checkers ---
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.ruff_cache/
+.mypy_cache/
+.pyright/
+.hypothesis/
+.tox/
+.nox/
+
+# --- Modelos, pesos y cachés de Hugging Face ---
+*.safetensors
+*.bin
+*.gguf
+*.pt
+*.pth
+*.ckpt
+models/
+checkpoints/
+.cache/
+hf_cache/
+
+# --- Salidas locales ---
+*.log
+reports/
+outputs/
+
+# --- Secretos y configuración local ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.claude/settings.local.json
+
+# --- IDE / SO ---
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db

@@ -1,0 +1,44 @@
+[project]
+name = "ai-text-validator"
+version = "0.1.0"
+description = "Auditoría de señales de texto generado por IA en español (spaCy + Ministral 3 3B en GPU)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "accelerate>=1.16.0",
+    "bitsandbytes>=0.50.2",
+    "es-core-news-md",
+    "mcp>=2.3.0",
+    "mistral-common>=1.13.1",
+    "numpy>=2.3.5",
+    "pydantic>=2.14.4",
+    "spacy>=3.8.18",
+    "torch>=2.11.0",
+    "transformers>=5.0.0",
+]
+
+[project.scripts]
+validate-text = "ai_text_validator.cli:main"
+ai-text-mcp = "ai_text_validator.mcp_server:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+es-core-news-md = { url = "https://github.com/explosion/spacy-models/releases/download/es_core_news_md-3.8.0/es_core_news_md-3.8.0-py3-none-any.whl" }
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["gpu: requiere GPU CUDA y el modelo descargado"]
